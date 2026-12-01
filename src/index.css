@@ -11,18 +11,22 @@
   --color-brand-accent: #E43B2D;
   --color-brand-accent-dark: #C82E21;
   --color-brand-accent-soft: #FDEDEB;
+  --color-ink-frame: #18222F;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: #F4F6F5;
-    color: #171717;
+    background-color: #36D6B3;
+    color: #18222F;
     -webkit-font-smoothing: antialiased;
   }
+}
 
-  button {
-    cursor: pointer;
-  }
+.prototype-dot-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(#D5D9DF 2.1px, transparent 2.1px);
+  background-size: 26px 26px;
+  background-position: 13px 13px;
 }
