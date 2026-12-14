@@ -63,12 +63,12 @@ export default function App() {
   }, [route]);
 
   return (
-    <main lang="id" className="min-h-dvh w-full prototype-dot-grid flex flex-col items-center justify-center overflow-x-clip sm:px-4 sm:py-6">
+    <main lang="id" className="min-h-dvh w-full prototype-dot-grid flex flex-col items-center justify-center overflow-x-clip px-2 py-3 sm:px-4 sm:py-6">
       <h1 className="sr-only">Prototipe Manajemen Toko dan Produk</h1>
       {!compact && (
-        <div className={`flex w-full items-center justify-between gap-3 ${isBoard ? "max-w-[1350px] rounded-xl border border-neutral-200 bg-white px-4 py-2 shadow-2xs" : "order-last mt-3 max-w-[390px] px-1"}`}>
+        <div className={`flex w-full items-center justify-between gap-3 ${isBoard ? "max-w-[1350px] rounded-xl border border-neutral-200 bg-white px-4 py-2 shadow-2xs" : "order-last mt-3 max-w-[360px] px-1"}`}>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-neutral-900">{isBoard ? "Wireflow prototipe" : "Pratinjau mobile"}</p>
+            <p className="text-sm font-bold text-neutral-900">{isBoard ? "Wireflow prototipe" : "Pratinjau mobile · 9:16"}</p>
             <p className="text-sm text-neutral-700">{activeIndex + 1}/{pages.length} · {pages[activeIndex].title}</p>
           </div>
           <button
@@ -82,7 +82,7 @@ export default function App() {
       )}
       <div
         ref={wrapperRef}
-        className={isBoard ? "w-full max-w-[1350px] flex justify-center" : "w-full sm:max-w-[390px]"}
+        className={isBoard ? "w-full max-w-[1350px] flex justify-center" : "w-full max-w-[360px]"}
         style={isBoard ? { height: Math.round(CANVAS_HEIGHT * scale) } : undefined}
       >
         <div

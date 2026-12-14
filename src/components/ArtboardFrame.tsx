@@ -38,10 +38,10 @@ export default function ArtboardFrame({
         style={board ? { left, top, width: 206, height: 394 } : undefined}
         className={`overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-green-800 ${board
           ? `absolute rounded-lg border-2 bg-white shadow-[0_4px_16px_rgba(0,0,0,0.05)] ${active ? "border-green-700" : "border-neutral-300"}`
-          : `${active ? "flex" : "hidden"} h-dvh min-h-[460px] flex-col bg-[#F8FAF9] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:h-[min(740px,calc(100dvh-7rem))] sm:min-h-[520px] sm:rounded-[42px] sm:border-[8px] sm:border-[#18222F] sm:p-0 sm:shadow-[0_18px_48px_-12px_#18222f55]`}`}
+          : `${active ? "flex" : "hidden"} aspect-[9/16] w-full flex-col rounded-[32px] border-4 border-[#18222F] bg-[#F8FAF9] shadow-[0_18px_48px_-12px_#18222f55] sm:rounded-[42px] sm:border-[8px]`}`}
       >
         {!board && (
-          <div aria-hidden="true" className="relative hidden h-10 shrink-0 items-center justify-between px-5 pt-1 text-xs font-bold text-neutral-900 sm:flex">
+          <div aria-hidden="true" className="relative flex h-10 shrink-0 items-center justify-between px-5 pt-1 text-xs font-bold text-neutral-900">
             <span>9:41</span>
             <span className="absolute top-2 left-1/2 h-5 w-[74px] -translate-x-1/2 rounded-full bg-[#18222F]" />
             <span className="flex items-center gap-1">
@@ -55,7 +55,7 @@ export default function ArtboardFrame({
           {children}
         </div>
         {!board && (
-          <div aria-hidden="true" className="hidden h-5 shrink-0 items-center justify-center sm:flex">
+          <div aria-hidden="true" className="flex h-5 shrink-0 items-center justify-center">
             <span className="h-1 w-24 rounded-full bg-[#18222F]" />
           </div>
         )}
