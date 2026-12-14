@@ -64,7 +64,7 @@ export default function App() {
 
   return (
     <main lang="id" className="min-h-dvh w-full prototype-dot-grid flex flex-col items-center justify-center overflow-x-clip px-2 py-3 sm:px-4 sm:py-6">
-      <h1 className="sr-only">Prototipe Manajemen Toko dan Produk</h1>
+      <h1 className="sr-only">Prototipe Simpel Kelola</h1>
       {!compact && (
         <div className={`flex w-full items-center justify-between gap-3 ${isBoard ? "max-w-[1350px] rounded-xl border border-neutral-200 bg-white px-4 py-2 shadow-2xs" : "order-last mt-3 max-w-[360px] px-1"}`}>
           <div className="min-w-0">

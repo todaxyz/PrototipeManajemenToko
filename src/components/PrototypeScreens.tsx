@@ -47,7 +47,7 @@ export function Screen1Login({ onEnter }: { onEnter: () => void }) {
           Halaman Masuk
         </p>
         <h2 className="text-[12.5px] font-extrabold leading-snug text-neutral-900 @min-[260px]:mx-auto @min-[260px]:max-w-[15ch] @min-[260px]:text-3xl @min-[260px]:leading-tight @min-[260px]:tracking-tight">
-          Manajemen Toko dan Produk
+          Simpel Kelola
         </h2>
         <div aria-hidden="true" className="mt-2.5 flex flex-col items-center gap-1.5 @min-[260px]:hidden">
           <div className="w-4/5 h-1.5 rounded-full bg-brand-neutral/35" />
