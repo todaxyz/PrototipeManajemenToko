@@ -1,21 +1,46 @@
 import { useEffect, useRef, useState } from "react";
 import ArtboardFrame from "./components/ArtboardFrame";
 import {
+  managementSections,
+  ManagementScreen,
   Screen1Login,
   Screen2Home,
-  Screen3Products,
-  Screen4Stores,
-  Screen5Employees,
 } from "./components/PrototypeScreens";
 
 const CANVAS_WIDTH = 1350;
 const CANVAS_HEIGHT = 590;
 
+const pages = [
+  { id: "login", title: "Masuk Aplikasi" },
+  { id: "home", title: "Halaman Utama" },
+  ...managementSections,
+] as const;
+type Page = (typeof pages)[number]["id"];
+
 export default function App() {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const focusOnNavigate = useRef(false);
   const [scale, setScale] = useState(1);
+  const [compact, setCompact] = useState(() => window.matchMedia("(width < 1024px)").matches);
+  const [preview, setPreview] = useState(false);
+  const [route, setRoute] = useState<{ page: Page }>({ page: "login" });
+  const isBoard = !compact && !preview;
+  const activeIndex = pages.findIndex(({ id }) => id === route.page);
+
+  function navigate(page: Page) {
+    focusOnNavigate.current = true;
+    setRoute({ page });
+  }
 
   useEffect(() => {
+    const query = window.matchMedia("(width < 1024px)");
+    const update = () => setCompact(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!isBoard) return;
     const el = wrapperRef.current;
     if (!el) return;
 
@@ -29,27 +54,49 @@ export default function App() {
     const observer = new ResizeObserver(updateScale);
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [isBoard]);
+
+  useEffect(() => {
+    if (!focusOnNavigate.current) return;
+    focusOnNavigate.current = false;
+    document.getElementById(`page-${route.page}`)?.focus();
+  }, [route]);
 
   return (
-    <div className="min-h-screen w-full prototype-dot-grid flex items-center justify-center px-4 py-6 overflow-x-hidden">
+    <main lang="id" className="min-h-screen w-full prototype-dot-grid flex flex-col items-center justify-center px-4 py-6 overflow-x-clip">
+      <div className="flex w-full max-w-[min(100%,26rem)] flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-neutral-200 bg-white px-4 py-2 shadow-2xs lg:max-w-[1350px]">
+        <div>
+          <h1 className="text-sm font-bold text-neutral-900">Prototipe Manajemen Toko dan Produk</h1>
+          <p className="text-sm text-neutral-700">Halaman {activeIndex + 1} dari {pages.length} · {pages[activeIndex].title}</p>
+        </div>
+        {!compact && (
+          <button
+            type="button"
+            onClick={() => setPreview(!preview)}
+            className="min-h-11 cursor-pointer rounded-lg border border-neutral-300 px-3 text-sm font-bold text-neutral-900 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+          >
+            {isBoard ? "Coba satu halaman" : "Lihat wireflow"}
+          </button>
+        )}
+      </div>
       <div
         ref={wrapperRef}
-        className="w-full max-w-[1350px] flex justify-center"
-        style={{ height: Math.round(CANVAS_HEIGHT * scale) }}
+        className={isBoard ? "w-full max-w-[1350px] flex justify-center" : "mt-4 w-full max-w-[26rem]"}
+        style={isBoard ? { height: Math.round(CANVAS_HEIGHT * scale) } : undefined}
       >
         <div
-          style={{
+          style={isBoard ? {
             width: CANVAS_WIDTH,
             height: CANVAS_HEIGHT,
             transform: `scale(${scale})`,
             transformOrigin: "top center",
-          }}
+          } : undefined}
           className="relative shrink-0"
         >
           {/* Garis Konektor Alur Prototipe (SVG Presisi) */}
-          <svg
+          {isBoard && <svg
             viewBox="0 0 1350 590"
+            aria-hidden="true"
             className="absolute inset-0 w-full h-full pointer-events-none z-20"
           >
             {/* ====== ALUR KEMBALI (MERAH PUTUS-PUTUS) ====== */}
@@ -139,30 +186,30 @@ export default function App() {
               strokeLinejoin="round"
             />
             <polygon points="1104,297 1094,291.5 1094,302.5" fill="#18222F" />
-          </svg>
+          </svg>}
 
           {/* ====== 5 ARTBOARD HALAMAN PROTOTIPE (TANPA BINGKAI HP) ====== */}
-          <ArtboardFrame left={40} top={100} title="Halaman 1 — Masuk Aplikasi">
-            <Screen1Login />
-          </ArtboardFrame>
-
-          <ArtboardFrame left={306} top={100} title="Halaman 2 — Halaman Utama">
-            <Screen2Home />
-          </ArtboardFrame>
-
-          <ArtboardFrame left={572} top={100} title="Halaman 3 — Kelola Produk">
-            <Screen3Products />
-          </ArtboardFrame>
-
-          <ArtboardFrame left={838} top={100} title="Halaman 4 — Kelola Toko">
-            <Screen4Stores />
-          </ArtboardFrame>
-
-          <ArtboardFrame left={1104} top={100} title="Halaman 5 — Kelola Pegawai">
-            <Screen5Employees />
-          </ArtboardFrame>
+          {pages.map((page, index) => (
+            <ArtboardFrame
+              key={page.id}
+              id={`page-${page.id}`}
+              left={40 + index * 266}
+              top={100}
+              title={`Halaman ${index + 1} — ${page.title}`}
+              active={route.page === page.id}
+              board={isBoard}
+            >
+              {page.id === "login" ? (
+                <Screen1Login onEnter={() => navigate("home")} />
+              ) : page.id === "home" ? (
+                <Screen2Home onBack={() => navigate("login")} onNavigate={navigate} />
+              ) : (
+                <ManagementScreen section={page} onBack={() => navigate("home")} />
+              )}
+            </ArtboardFrame>
+          ))}
         </div>
       </div>
-    </div>
+    </main>
   );
 }
