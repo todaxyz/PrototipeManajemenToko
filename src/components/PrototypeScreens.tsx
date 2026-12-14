@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  ChevronRight,
   Package,
   Pencil,
   Plus,
@@ -29,23 +30,23 @@ function SubScreenHeader({ title, onBack }: { title: string; onBack: () => void 
 
 export function Screen1Login({ onEnter }: { onEnter: () => void }) {
   return (
-    <div className="w-full h-full min-h-[390px] bg-[#F8FAF9] relative flex flex-col items-center px-3.5 pt-8 @min-[260px]:min-h-[430px] @min-[260px]:px-6 @min-[260px]:pb-6">
+    <div className="w-full h-full min-h-[390px] bg-[#F8FAF9] relative flex flex-col items-center px-3.5 pt-8 @min-[260px]:min-h-0 @min-[260px]:px-6 @min-[260px]:pt-[clamp(2rem,8dvh,5rem)] @min-[260px]:pb-6">
       {/* Dekorasi Bar Wireframe Atas */}
-      <div className="w-14 h-1.5 rounded-full bg-brand-neutral/40 mb-5" />
+      <div aria-hidden="true" className="w-14 h-1.5 rounded-full bg-brand-neutral/40 mb-5 @min-[260px]:hidden" />
 
       {/* Emblem Ikon Utama */}
-      <div className="w-[68px] h-[68px] rounded-full bg-brand-primary-soft flex items-center justify-center mb-4">
-        <div className="w-[48px] h-[48px] rounded-full bg-brand-primary flex items-center justify-center text-white">
-          <Store className="w-5 h-5 stroke-[2.2]" />
+      <div className="w-[68px] h-[68px] shrink-0 rounded-full bg-brand-primary-soft flex items-center justify-center mb-4 @min-[260px]:size-24 @min-[260px]:rounded-[28px]">
+        <div className="w-[48px] h-[48px] rounded-full bg-brand-primary flex items-center justify-center text-green-950 @min-[260px]:size-16 @min-[260px]:rounded-2xl">
+          <Store aria-hidden="true" className="w-5 h-5 stroke-[2.2] @min-[260px]:size-7" />
         </div>
       </div>
 
       {/* Kartu Judul Aplikasi */}
-      <div className="w-full bg-white rounded-xl border border-neutral-200 p-3 text-center">
-        <p className="text-[9px] font-bold uppercase tracking-wider text-neutral-600 mb-1 @min-[260px]:text-sm">
+      <div className="w-full bg-white rounded-xl border border-neutral-200 p-3 text-center @min-[260px]:border-0 @min-[260px]:bg-transparent @min-[260px]:px-0">
+        <p className="text-[9px] font-bold uppercase tracking-wider text-neutral-600 mb-1 @min-[260px]:mb-2 @min-[260px]:text-sm @min-[260px]:text-green-900">
           Halaman Masuk
         </p>
-        <h2 className="text-[12.5px] font-extrabold leading-snug text-neutral-900 @min-[260px]:text-xl">
+        <h2 className="text-[12.5px] font-extrabold leading-snug text-neutral-900 @min-[260px]:mx-auto @min-[260px]:max-w-[15ch] @min-[260px]:text-3xl @min-[260px]:leading-tight @min-[260px]:tracking-tight">
           Manajemen Toko dan Produk
         </h2>
         <div aria-hidden="true" className="mt-2.5 flex flex-col items-center gap-1.5 @min-[260px]:hidden">
@@ -64,7 +65,7 @@ export function Screen1Login({ onEnter }: { onEnter: () => void }) {
       </div>
 
       {/* Tombol Masuk Warna Primary (top 330, height 38 -> tengah y = 102 + 349 = 451) */}
-      <button type="button" onClick={onEnter} className={`${primaryButton} absolute left-[14px] right-[14px] top-[327px] h-11 text-xs tracking-wide shadow-xs @min-[260px]:static @min-[260px]:mt-auto @min-[260px]:w-full @min-[260px]:text-sm`}>
+      <button type="button" onClick={onEnter} className={`${primaryButton} absolute left-[14px] right-[14px] top-[327px] h-11 text-xs tracking-wide shadow-xs @min-[260px]:static @min-[260px]:mt-auto @min-[260px]:h-13 @min-[260px]:w-full @min-[260px]:shrink-0 @min-[260px]:text-base`}>
         Masuk
       </button>
     </div>
@@ -108,7 +109,8 @@ export function Screen2Home({ onBack, onNavigate }: { onBack: () => void; onNavi
   return (
     <div className="w-full h-full bg-[#F8FAF9] flex flex-col">
       <SubScreenHeader title="Selamat Datang" onBack={onBack} />
-      <nav aria-label="Menu pengelolaan" className="flex flex-col gap-3.5 px-3 pt-4 pb-6 @min-[260px]:p-4">
+      <nav aria-label="Menu pengelolaan" className="flex flex-col gap-3.5 px-3 pt-4 pb-6 @min-[260px]:p-5">
+        <p className="hidden text-sm font-bold text-neutral-700 @min-[260px]:block">Menu pengelolaan</p>
         {managementSections.map(({ id, title, icon: Icon, iconColor }) => (
           <button key={id} type="button" onClick={() => onNavigate(id)} className={`${buttonFocus} group h-[88px] bg-white rounded-xl border border-neutral-200 p-2.5 flex flex-col justify-between shadow-2xs @min-[260px]:h-auto @min-[260px]:min-h-20 @min-[260px]:flex-row @min-[260px]:items-center @min-[260px]:gap-3 @min-[260px]:p-3`}>
             <span aria-hidden="true" className="flex w-full items-center gap-2 @min-[260px]:w-auto">
@@ -120,9 +122,10 @@ export function Screen2Home({ onBack, onNavigate }: { onBack: () => void; onNavi
                 <span className="w-22 h-1.5 rounded-full bg-brand-neutral/25" />
               </span>
             </span>
-            <span className="w-full h-7 rounded-lg bg-brand-primary text-green-950 text-[10px] font-extrabold flex items-center justify-center group-hover:bg-green-400 @min-[260px]:h-11 @min-[260px]:text-sm">
+            <span className="w-full h-7 rounded-lg bg-brand-primary text-green-950 text-[10px] font-extrabold flex items-center justify-center group-hover:bg-green-400 @min-[260px]:h-11 @min-[260px]:flex-1 @min-[260px]:justify-start @min-[260px]:bg-transparent @min-[260px]:text-base @min-[260px]:text-neutral-900 @min-[260px]:group-hover:bg-transparent">
               {title}
             </span>
+            <ChevronRight aria-hidden="true" className="hidden size-5 shrink-0 text-green-900 @min-[260px]:block" />
           </button>
         ))}
       </nav>
@@ -182,7 +185,7 @@ export function ManagementScreen({ section, onBack }: { section: ManagementSecti
   }
 
   return (
-    <div className="w-full h-full min-h-[390px] bg-[#F8FAF9] flex flex-col @min-[260px]:min-h-[430px]">
+    <div className="w-full h-full min-h-[390px] bg-[#F8FAF9] flex flex-col @min-[260px]:min-h-0">
       <SubScreenHeader title={section.title} onBack={onBack} />
       <div className="min-h-0 flex-1 p-2.5 flex flex-col gap-2 @min-[260px]:gap-3 @min-[260px]:p-4">
         <ul className="min-h-0 flex-1 space-y-2 overflow-y-auto px-0.5 py-1">

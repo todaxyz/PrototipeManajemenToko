@@ -22,9 +22,9 @@ export default function App() {
   const focusOnNavigate = useRef(false);
   const [scale, setScale] = useState(1);
   const [compact, setCompact] = useState(() => window.matchMedia("(width < 1024px)").matches);
-  const [preview, setPreview] = useState(false);
+  const [showBoard, setShowBoard] = useState(false);
   const [route, setRoute] = useState<{ page: Page }>({ page: "login" });
-  const isBoard = !compact && !preview;
+  const isBoard = !compact && showBoard;
   const activeIndex = pages.findIndex(({ id }) => id === route.page);
 
   function navigate(page: Page) {
@@ -63,25 +63,26 @@ export default function App() {
   }, [route]);
 
   return (
-    <main lang="id" className="min-h-screen w-full prototype-dot-grid flex flex-col items-center justify-center px-4 py-6 overflow-x-clip">
-      <div className="flex w-full max-w-[min(100%,26rem)] flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-neutral-200 bg-white px-4 py-2 shadow-2xs lg:max-w-[1350px]">
-        <div>
-          <h1 className="text-sm font-bold text-neutral-900">Prototipe Manajemen Toko dan Produk</h1>
-          <p className="text-sm text-neutral-700">Halaman {activeIndex + 1} dari {pages.length} · {pages[activeIndex].title}</p>
-        </div>
-        {!compact && (
+    <main lang="id" className="min-h-dvh w-full prototype-dot-grid flex flex-col items-center justify-center overflow-x-clip sm:px-4 sm:py-6">
+      <h1 className="sr-only">Prototipe Manajemen Toko dan Produk</h1>
+      {!compact && (
+        <div className={`flex w-full items-center justify-between gap-3 ${isBoard ? "max-w-[1350px] rounded-xl border border-neutral-200 bg-white px-4 py-2 shadow-2xs" : "order-last mt-3 max-w-[390px] px-1"}`}>
+          <div className="min-w-0">
+            <p className="text-sm font-bold text-neutral-900">{isBoard ? "Wireflow prototipe" : "Pratinjau mobile"}</p>
+            <p className="text-sm text-neutral-700">{activeIndex + 1}/{pages.length} · {pages[activeIndex].title}</p>
+          </div>
           <button
             type="button"
-            onClick={() => setPreview(!preview)}
-            className="min-h-11 cursor-pointer rounded-lg border border-neutral-300 px-3 text-sm font-bold text-neutral-900 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+            onClick={() => setShowBoard(!isBoard)}
+            className="min-h-11 shrink-0 cursor-pointer rounded-lg border border-neutral-300 bg-white px-3 text-sm font-bold text-neutral-900 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
           >
-            {isBoard ? "Coba satu halaman" : "Lihat wireflow"}
+            {isBoard ? "Mode mobile" : "Lihat wireflow"}
           </button>
-        )}
-      </div>
+        </div>
+      )}
       <div
         ref={wrapperRef}
-        className={isBoard ? "w-full max-w-[1350px] flex justify-center" : "mt-4 w-full max-w-[26rem]"}
+        className={isBoard ? "w-full max-w-[1350px] flex justify-center" : "w-full sm:max-w-[390px]"}
         style={isBoard ? { height: Math.round(CANVAS_HEIGHT * scale) } : undefined}
       >
         <div
